@@ -24,7 +24,7 @@ load("@io_bazel_rules_scala//:scala_config.bzl", "scala_config")
 
 scala_config(
     enable_compiler_dependency_tracking = True,
-    scala_version = "2.12.18",
+    scala_version = "2.13.12",
 )
 
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_repositories")
@@ -110,16 +110,19 @@ maven_install(
 maven_install(
     name = "maven",
     artifacts = [
+        "com.lihaoyi:mill-contrib-bloop_2.13:0.11.7",
+        "org.jsoup:jsoup:1.17.2",
+        "com.eed3si9n.jarjarabrams:jarjar-abrams-core_2.13:1.9.0",
+        "io.github.alexarchambault:data-class_2.13:0.2.6",
     ],
-    # excluded_artifacts = ["log4j:log4j"],
-    # fetch_javadoc = True,
-    # fetch_sources = True,
+    fetch_javadoc = False,
+    fetch_sources = False,
     generate_compat_repositories = True,
     maven_install_json = "//:maven_install.json",
     repositories = [
         "https://repo.maven.apache.org/maven2/",
     ],
-    # use_credentials_from_home_netrc_file = True,
+    use_credentials_from_home_netrc_file = False,
     version_conflict_policy = "pinned",
 )
 

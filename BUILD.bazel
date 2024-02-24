@@ -20,15 +20,8 @@ load("//bazel_tools:repositories.bzl", "SCALA_GAZELLE_VERSION")
 # --- gazelle language "protobuf" ---
 
 # --- gazelle language "scala" ---
-# gazelle:scala_rule scala_binary implementation @io_bazel_rules_scala//scala:scala.bzl%scala_binary
 # gazelle:scala_rule scala_library implementation @io_bazel_rules_scala//scala:scala.bzl%scala_library
-# gazelle:scala_rule scala_macro_library implementation @io_bazel_rules_scala//scala:scala.bzl%scala_macro_library
-# gazelle:scala_rule scala_test implementation @io_bazel_rules_scala//scala:scala.bzl%scala_test
-
-# gazelle:scala_rule scala_binary enabled false
-# gazelle:scala_rule scala_library enabled false
-# gazelle:scala_rule scala_macro_library enabled false
-# gazelle:scala_rule scala_test enabled false
+# gazelle:scala_rule scala_library enabled true
 
 # gazelle:resolve_conflicts scala_proto_package
 # gazelle:resolve_conflicts predefined_label
@@ -47,17 +40,9 @@ gazelle_binary(
 proto_gazelle(
     name = "gazelle",
     args = [
-        # existing_scala_rule predeclares custom load/kinds that can be named in
-        # a 'gazelle:scala_rule' directive.
-        "-existing_scala_library_rule=@io_bazel_rules_scala//scala:scala.bzl%_scala_library",
-        "-existing_scala_library_rule=//bazel_tools:scala.bzl%classic_scala_app",
-        "-existing_scala_library_rule=//bazel_tools:scala.bzl%scala_app_library",
-        "-existing_scala_test_rule=//bazel_tools:scala.bzl%scala_app_test",
-        "-existing_scala_library_rule=//bazel_tools:scala.bzl%scala_app",
-        "-existing_scala_library_rule=//bazel_tools:scala.bzl%scala_e2e_app",
-        "-existing_scala_test_rule=//bazel_tools:scala.bzl%scala_e2e_test",
-        "-existing_scala_library_rule=//bazel_tools:scala.bzl%trumid_scala_library",
-        "-existing_scala_test_rule=//bazel_tools:scala.bzl%trumid_scala_test",
+        # generating_scala_library_rule predeclares a load/kind that generates a
+        # scala_library rule.
+        "-generating_scala_library_rule=@io_bazel_rules_scala//scala:scala.bzl%scala_library",
         #
         # The 'source' provider is used to resolve imports from scala source
         # files in this repository.
