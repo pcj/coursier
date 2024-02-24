@@ -88,6 +88,24 @@ build_stack_scala_gazelle_gazelle_go_repositories()
 gazelle_extension_deps()
 
 # ---------------------------------------------------------------
+# contrib_rules_jvm
+# ---------------------------------------------------------------
+
+load("@contrib_rules_jvm//:repositories.bzl", "contrib_rules_jvm_deps", "contrib_rules_jvm_gazelle_deps")
+
+contrib_rules_jvm_deps()
+
+contrib_rules_jvm_gazelle_deps()
+
+load("@contrib_rules_jvm//:setup.bzl", "contrib_rules_jvm_setup")
+
+contrib_rules_jvm_setup()
+
+load("@contrib_rules_jvm//:gazelle_setup.bzl", "contrib_rules_jvm_gazelle_setup")
+
+contrib_rules_jvm_gazelle_setup()
+
+# ---------------------------------------------------------------
 # maven
 # ---------------------------------------------------------------
 

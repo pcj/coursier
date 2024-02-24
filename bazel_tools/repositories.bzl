@@ -134,3 +134,15 @@ def repositories():
         strip_prefix = "protobuf-3.14.0",
         urls = ["https://github.com/protocolbuffers/protobuf/archive/v3.14.0.zip"],
     )
+
+    # Release: v0.24.0
+    # TargetCommitish: main
+    # Date: 2024-01-25 16:30:35 +0000 UTC
+    # URL: https://github.com/bazel-contrib/rules_jvm/releases/tag/v0.24.0
+    # Size: 337317 (337 kB)
+    http_archive(
+        name = "contrib_rules_jvm",
+        sha256 = "2412e22bc1eb9d3a5eae15180f304140f1aad3f8184dbd99c845fafde0964559",
+        strip_prefix = "rules_jvm-0.24.0",
+        urls = ["https://github.com/bazel-contrib/rules_jvm/archive/v0.24.0.tar.gz"],
+    )
