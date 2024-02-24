@@ -19,3 +19,6 @@ processed-docs/
 .bloop/
 
 bin/
+
+# bazel
+/bazel-*

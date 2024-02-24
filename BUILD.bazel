@@ -1,0 +1,166 @@
+load("@bazel_gazelle//:def.bzl", "gazelle", "gazelle_binary")
+load("@build_stack_rules_proto//rules:proto_gazelle.bzl", "proto_gazelle")
+load("@com_github_bazelbuild_buildtools//buildifier:def.bzl", "buildifier")
+load("//bazel_tools:repositories.bzl", "SCALA_GAZELLE_VERSION")
+
+# --- gazelle language "walk" ---
+# gazelle:build_file_name BUILD.bazel,BUILD
+# gazelle:exclude {docker,.bazel-cache,.bin,.cache,.git,.github,.idea,.ijwb,.pre-commit-cache,.vscode,Jenkinsfiles,_templates,eslint,images,migra,nix,node_modules,trumid/ats/ui/node_modules,omni-proto,patches,patches-npm,protobuf_docs,scripts,skaffold,types,vars}
+# gazelle:exclude target/**
+
+# --- gazelle language "resolve" ---
+
+# --- gazelle language "go" ---
+# gazelle:prefix github.com/pcj/coursier
+
+# --- gazelle language "proto" ---
+# gazelle:proto default
+# gazelle:go_generate_proto false
+
+# --- gazelle language "protobuf" ---
+
+# --- gazelle language "scala" ---
+# gazelle:scala_rule scala_binary implementation @io_bazel_rules_scala//scala:scala.bzl%scala_binary
+# gazelle:scala_rule scala_library implementation @io_bazel_rules_scala//scala:scala.bzl%scala_library
+# gazelle:scala_rule scala_macro_library implementation @io_bazel_rules_scala//scala:scala.bzl%scala_macro_library
+# gazelle:scala_rule scala_test implementation @io_bazel_rules_scala//scala:scala.bzl%scala_test
+
+# gazelle:scala_rule scala_binary enabled false
+# gazelle:scala_rule scala_library enabled false
+# gazelle:scala_rule scala_macro_library enabled false
+# gazelle:scala_rule scala_test enabled false
+
+# gazelle:resolve_conflicts scala_proto_package
+# gazelle:resolve_conflicts predefined_label
+
+gazelle_binary(
+    name = "gazelle-custom",
+    languages = [
+        "@bazel_gazelle//language/proto:go_default_library",
+        "@bazel_gazelle//language/go:go_default_library",
+        "@build_stack_rules_proto//language/protobuf",
+        "@build_stack_scala_gazelle//language/scala",
+        # "//bazel_tools/gazelle/language/trumid",
+    ],
+)
+
+proto_gazelle(
+    name = "gazelle",
+    args = [
+        # existing_scala_rule predeclares custom load/kinds that can be named in
+        # a 'gazelle:scala_rule' directive.
+        "-existing_scala_library_rule=@io_bazel_rules_scala//scala:scala.bzl%_scala_library",
+        "-existing_scala_library_rule=//bazel_tools:scala.bzl%classic_scala_app",
+        "-existing_scala_library_rule=//bazel_tools:scala.bzl%scala_app_library",
+        "-existing_scala_test_rule=//bazel_tools:scala.bzl%scala_app_test",
+        "-existing_scala_library_rule=//bazel_tools:scala.bzl%scala_app",
+        "-existing_scala_library_rule=//bazel_tools:scala.bzl%scala_e2e_app",
+        "-existing_scala_test_rule=//bazel_tools:scala.bzl%scala_e2e_test",
+        "-existing_scala_library_rule=//bazel_tools:scala.bzl%trumid_scala_library",
+        "-existing_scala_test_rule=//bazel_tools:scala.bzl%trumid_scala_test",
+        #
+        # The 'source' provider is used to resolve imports from scala source
+        # files in this repository.
+        "-scala_symbol_provider=source",
+        #
+        # The 'protobuf' provider is used to resolve imports from generated
+        # scala proto rules.
+        "-scala_symbol_provider=protobuf",
+        #
+        # The 'java' provider is used to resolve split-packages and imports
+        # provided by the platform (e.g. java.lang.String).
+        "-scala_symbol_provider=java",
+        "-javaindex_file=$(execpath //bazel_tools/gazelle/language/scala:java_index.pb)",
+        #
+        # The 'maven' provider is used to resolve imports from @maven//....  The
+        # maven_install.json file contains package names.
+        "-scala_symbol_provider=maven",
+        "-maven_install_json_file=$(location //:maven_install.json)",
+        #
+        # The "scala_conflict_resolver" that helps decide which dependency to
+        # take when a symbol is provided by both proto_scala_library and
+        # grpc_scala_library rules.
+        "-scala_conflict_resolver=scala_proto_package",
+        #
+        # The "predefined_label" resolves conflicts in favor of those provided
+        # by the platform (e.g 'java.lang.String' or 'scala.sys').
+        "-scala_conflict_resolver=predefined_label",
+        #
+        # scala_gazelle_cache_file prevents the extension from re-parsing files
+        # that have not changed.  To inspect the cache, change the extension to
+        # '.json'.
+        "-scala_gazelle_cache_file=${BUILD_WORKING_DIRECTORY}/bazel_tools/gazelle/language/scala/scala-gazelle-cache.json",
+        #
+        # scala_gazelle_cache_key can be used to bust the cache on developer
+        # workstations.
+        "-scala_gazelle_cache_key=%s" % SCALA_GAZELLE_VERSION,  # invalidate when scala-gazelle repo is bumped
+        #
+        # uncomment to generate profiling data or start a debug session
+        #"-cpuprofile_file=./gazelle.cprof",
+        #"-memprofile_file=./gazelle.mprof",
+        #"-scala_gazelle_debug_process",
+    ],
+    # cfgs = ["//bazel_tools:rules_proto_config.yaml"],
+    data = [
+        "//:maven_install.json",
+        "//bazel_tools/gazelle/language/scala:java_index.pb",
+        # "//bazel_tools/gazelle/language/trumid:starlark",
+    ],
+    gazelle = ":gazelle-custom",
+    # imports = [
+    #     "@googleapis//:imports.csv",
+    #     "@protobufapis//:imports.csv",
+    # ],
+)
+
+# Instructions for updating/maintaining go dependencies:
+#
+# 1. The go.mod file is the source of truth, even though it's not read directly
+#    by bazel.
+# 2. Use 'go get' to update dependencies.  However, to make sure you use the
+#    same go version as the one bazel is on, run it via 'bazel run
+#    @go_sdk//:bin/go -- get example.com/foo/bar@1.2.3'.  Same with tidy: use
+#    'bazel run @go_sdk//:bin/go -- mod tidy'.
+# 3. Use 'bazel run //:update_go_repositories' to update the go_repos.bzl file with the
+#    go_repository rules that bazel ends up consuming.
+# 4. Sometimes you get a dependency that has a testdata directory or some other
+#    thing that needs to be ignored.  Manually add
+#    build_directives=["gazelle:exclude testdata"] on the go_repository rule.
+#
+gazelle(
+    name = "update_go_repositories",
+    args = [
+        "-from_file=go.mod",
+        "-to_macro=bazel_tools/go_repositories.bzl%go_repositories",
+        "-build_file_proto_mode=disable_global",
+        "-prune=true",
+    ],
+    command = "update-repos",
+)
+
+# --- end gazelle configuration
+
+# --- start buildifier configuration
+
+buildifier_exclude_patterns = [
+    "./node_modules/**",
+    "./thirdparty/target_file.bzl",
+    "./thirdparty/workspace.bzl",
+]
+
+buildifier(
+    name = "buildifier",
+    exclude_patterns = buildifier_exclude_patterns,
+    lint_mode = "warn",
+    mode = "check",
+)
+
+# Run this to fix the errors in BUILD files.
+buildifier(
+    name = "buildifier.fix",
+    exclude_patterns = buildifier_exclude_patterns,
+    lint_mode = "fix",
+    mode = "fix",
+)
+
+# --- end buildifier configuration

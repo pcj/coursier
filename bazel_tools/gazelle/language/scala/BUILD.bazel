@@ -1,0 +1,37 @@
+load("@build_stack_scala_gazelle//rules:java_index.bzl", "java_index")
+
+# Use "bazel build //bazel_tools/gazelle/language/scala:java_index --output_groups=json" to produce the JSON file
+java_index(
+    name = "java_index",
+    out_json = "java_index.json",
+    out_proto = "java_index.pb",
+    platform_deps = [
+        "@bazel_tools//tools/jdk:platformclasspath",
+        "@maven//:org_scala_lang_scala_library",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        # "@maven//:com_dimafeng_testcontainers_scala_core_2_12",
+        # "@maven//:com_dimafeng_testcontainers_scala_jdbc_2_12",
+        # "@maven//:com_dimafeng_testcontainers_scala_kafka_2_12",
+        # "@maven//:com_dimafeng_testcontainers_scala_mongodb_2_12",
+        # "@maven//:com_dimafeng_testcontainers_scala_rabbitmq_2_12",
+        # "@maven//:com_dimafeng_testcontainers_scala_scalatest_2_12",
+        # "@maven//:com_dimafeng_testcontainers_scala_toxiproxy_2_12",
+        # "@maven//:com_github_tminglei_slick_pg_2_12",
+        # "@maven//:com_github_tminglei_slick_pg_core_2_12",
+        # "@maven//:com_thesamet_scalapb_scalapb_runtime_2_12",
+        # "@maven//:com_typesafe_scala_logging_scala_logging_2_12",
+        # "@maven//:io_grpc_grpc_api",
+        # "@maven//:io_grpc_grpc_context",
+        # "@maven//:org_apache_pekko_pekko_actor_2_12",
+        # "@maven//:org_apache_pekko_pekko_http_caching_2_12",
+        # "@maven//:org_apache_pekko_pekko_http_core_2_12",
+        # "@maven//:org_apache_pekko_pekko_stream_2_12",
+        # "@maven//:org_apache_zookeeper_zookeeper",
+        # "@maven//:org_json4s_json4s_ast_2_12",
+        # "@maven//:org_json4s_json4s_core_2_12",
+        # "@maven//:org_scalameta_scalameta_2_12",
+        # "@maven//:org_slf4j_slf4j_api",
+    ],
+)
