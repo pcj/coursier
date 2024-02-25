@@ -13,8 +13,9 @@ import dev.dirs.ProjectDirectories;
  * Computes Coursier's directories according to the standard
  * defined by operating system Coursier is running on.
  *
- * @implNote If more paths e. g. for configuration or application data is required,
- * use {@link #coursierDirectories} and do not roll your own logic.
+ * @implNote If more paths e. g. for configuration or application data is
+ *           required,
+ *           use {@link #coursierDirectories} and do not roll your own logic.
  */
 public final class CoursierPaths {
     private CoursierPaths() {
@@ -35,7 +36,8 @@ public final class CoursierPaths {
     private static final Object dataLocalDirectoryLock = new Object();
     private static volatile File dataLocalDirectory0 = null;
 
-    // TODO After switching to nio, that logic can be unit tested with mock filesystems.
+    // TODO After switching to nio, that logic can be unit tested with mock
+    // filesystems.
 
     private static String computeCacheDirectory() throws IOException {
         return computeCacheDirectory("COURSIER_CACHE", "coursier.cache", "v1");
@@ -56,7 +58,7 @@ public final class CoursierPaths {
             path = System.getProperty(propName);
 
         if (path != null)
-          return path;
+            return path;
 
         File baseXdgDir = new File(coursierDirectories().cacheDir);
         File xdgDir = new File(baseXdgDir, dirName);
@@ -142,12 +144,12 @@ public final class CoursierPaths {
         String preferenceDir = coursierDirectories().preferenceDir;
         if (configDir.equals(preferenceDir))
             return new File[] {
-                new File(configDir).getAbsoluteFile(),
+                    new File(configDir).getAbsoluteFile(),
             };
         else
             return new File[] {
-                new File(configDir).getAbsoluteFile(),
-                new File(preferenceDir).getAbsoluteFile()
+                    new File(configDir).getAbsoluteFile(),
+                    new File(preferenceDir).getAbsoluteFile()
             };
     }
 
@@ -179,7 +181,7 @@ public final class CoursierPaths {
             path = System.getProperty("coursier.data-dir");
 
         if (path != null)
-          return path;
+            return path;
 
         return coursierDirectories().dataLocalDir;
     }

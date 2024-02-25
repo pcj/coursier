@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
@@ -85,7 +84,7 @@ public class Mirror {
     List<Mirror> mirrors;
     try {
       mirrors = parse(props);
-    } catch(MirrorPropertiesException ex) {
+    } catch (MirrorPropertiesException ex) {
       throw new MirrorPropertiesException("Parsing " + file, ex);
     }
 
@@ -96,6 +95,7 @@ public class Mirror {
     public MirrorPropertiesException(String message) {
       super(message);
     }
+
     public MirrorPropertiesException(String message, Throwable cause) {
       super(message, cause);
     }
@@ -104,14 +104,14 @@ public class Mirror {
   public static List<Mirror> parse(Properties props) throws MirrorPropertiesException {
 
     List<String> toProps = new ArrayList<>();
-    for (Object key: props.keySet()) {
+    for (Object key : props.keySet()) {
       if (key instanceof String && ((String) key).endsWith(".to")) {
         toProps.add((String) key);
       }
     }
 
     List<Mirror> mirrors = new ArrayList<>();
-    for (String toProp: toProps) {
+    for (String toProp : toProps) {
       String prefix = toProp.substring(0, toProp.length() - 3);
 
       String rawFrom = props.getProperty(prefix + ".from");
@@ -120,7 +120,7 @@ public class Mirror {
       }
 
       List<String> froms = new ArrayList<>();
-      for (String rawFrom0: rawFrom.split(Pattern.quote(";"))) {
+      for (String rawFrom0 : rawFrom.split(Pattern.quote(";"))) {
         if (!rawFrom0.isEmpty()) {
           if (rawFrom0.charAt(rawFrom0.length() - 1) == '/')
             froms.add(rawFrom0.substring(0, rawFrom0.length() - 1));
@@ -143,7 +143,6 @@ public class Mirror {
     return mirrors;
   }
 
-
   private final List<String> from;
   private final String to;
   private final String type;
@@ -157,9 +156,11 @@ public class Mirror {
   public List<String> from() {
     return from;
   }
+
   public String to() {
     return to;
   }
+
   public String type() {
     return type;
   }
@@ -189,7 +190,7 @@ public class Mirror {
 
     b.append("from=List(");
     boolean isFirst = true;
-    for (String from0: from) {
+    for (String from0 : from) {
       if (isFirst)
         isFirst = false;
       else
@@ -206,7 +207,6 @@ public class Mirror {
     return b.toString();
   }
 
-
   public String transform(String url) {
     return matches(url, url);
   }
@@ -216,7 +216,7 @@ public class Mirror {
   }
 
   public String matches(String url, String defaults) {
-    for (String from0: from) {
+    for (String from0 : from) {
       if (url.startsWith(from0 + "/")) {
         return to + url.substring(from0.length());
       }
@@ -226,7 +226,7 @@ public class Mirror {
   }
 
   public static String transform(List<Mirror> mirrors, String url) {
-    for (Mirror mirror: mirrors) {
+    for (Mirror mirror : mirrors) {
       String url0 = mirror.matches(url);
       if (url0 != null)
         return url0;

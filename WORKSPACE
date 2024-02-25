@@ -132,6 +132,7 @@ maven_install(
         "org.jsoup:jsoup:1.17.2",
         "com.eed3si9n.jarjarabrams:jarjar-abrams-core_2.13:1.9.0",
         "io.github.alexarchambault:data-class_2.13:0.2.6",
+        "dev.dirs:directories:26",
     ],
     fetch_javadoc = False,
     fetch_sources = False,

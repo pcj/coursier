@@ -34,7 +34,6 @@ gazelle_binary(
         "@build_stack_rules_proto//language/protobuf",
         "@contrib_rules_jvm//java/gazelle",
         "@build_stack_scala_gazelle//language/scala",
-        # "//bazel_tools/gazelle/language/trumid",
     ],
 )
 

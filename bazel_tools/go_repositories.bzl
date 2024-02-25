@@ -4,6 +4,14 @@ load("@bazel_gazelle//:deps.bzl", "go_repository")
 
 def go_repositories():
     go_repository(
+        name = "com_github_google_btree",
+        importpath = "github.com/google/btree",
+        sum = "h1:xf4v41cLI2Z6FxbKm+8Bu+m8ifhj15JuZ9sa0jZCMUU=",
+        version = "v1.1.2",
+    )
+
+    # def go_repositories():
+    go_repository(
         name = "ag_pack_amqp",
         build_file_generation = "on",
         build_file_proto_mode = "disable",
@@ -2232,14 +2240,6 @@ def go_repositories():
         importpath = "github.com/gomodule/redigo",
         sum = "h1:nRAxCa+SVsyjSBrtZmG/cqb6VbTmuRzpg/PoTFlpumc=",
         version = "v1.8.5",
-    )
-    go_repository(
-        name = "com_github_google_btree",
-        build_file_generation = "on",
-        build_file_proto_mode = "disable",
-        importpath = "github.com/google/btree",
-        sum = "h1:gK4Kx5IaGY9CD5sPJ36FHiBJ6ZXl0kilRiiCj+jdYp4=",
-        version = "v1.0.1",
     )
 
     go_repository(

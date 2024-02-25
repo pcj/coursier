@@ -1,0 +1,8 @@
+# Java 11
+# See https://github.com/bazelbuild/bazel/issues/7849 for more details on bazel 5 changes.
+# required by bazel 5+ for grpc-java, rules_scala
+# common --incompatible_java_common_parameters=false
+build:java11 --java_language_version=11
+build:java11 --tool_java_language_version=11
+build:java11 --java_runtime_version=remotejdk_11
+build:java11 --tool_java_runtime_version=remotejdk_11
