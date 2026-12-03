@@ -1,0 +1,29 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "ArtifactsTests.scala",
+        "FetchCacheTests.scala",
+        "FetchTests.scala",
+        "MirrorTests.scala",
+        "PlatformTestHelpers.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/js/src/main/scala/coursier/cache:scala",
+        "//modules/cache/js/src/main/scala/coursier/util:scala",
+        "//modules/cache/jvm/src/main/scala/coursier/cache:scala",
+        "//modules/cache/shared/src/main/scala/coursier/cache:scala",
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/core/shared/src/main/scala/coursier/ivy:scala",
+        "//modules/core/shared/src/main/scala/coursier/maven:scala",
+        "//modules/coursier/jvm/src/main/scala/coursier:scala",
+        "//modules/coursier/jvm/src/main/scala/coursier/util:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/params:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/util:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+    ],
+)

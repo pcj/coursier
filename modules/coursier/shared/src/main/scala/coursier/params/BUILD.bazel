@@ -1,0 +1,23 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "MavenMirror.scala",
+        "Mirror.scala",
+        "MirrorConfFile.scala",
+        "ResolutionParams.scala",
+        "TreeMirror.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//modules/coursier/js/src/main/scala/coursier/internal:scala"],
+    deps = [
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/core/shared/src/main/scala/coursier/ivy:scala",
+        "//modules/core/shared/src/main/scala/coursier/maven:scala",
+        "//modules/coursier/js/src/main/scala/coursier/internal:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/params/rule:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/util:scala",
+        "@maven//:io_github_alexarchambault_data_class_2_13",
+    ],
+)

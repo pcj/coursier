@@ -1,0 +1,26 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "AssemblyGenerator.scala",
+        "BootstrapGenerator.scala",
+        "ClassLoaderContent.scala",
+        "ClassPathEntry.scala",
+        "DummyNativeGenerator.scala",
+        "Generator.scala",
+        "ManifestJarGenerator.scala",
+        "MergeRule.scala",
+        "NativeImageGenerator.scala",
+        "Parameters.scala",
+        "Preamble.scala",
+        "PrebuiltGenerator.scala",
+        "ScalaNativeGenerator.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/launcher/src/main/scala/coursier/launcher/internal:scala",
+        "//modules/launcher/src/main/scala/coursier/launcher/native:scala",
+        "@maven//:io_github_alexarchambault_data_class_2_13",
+    ],
+)

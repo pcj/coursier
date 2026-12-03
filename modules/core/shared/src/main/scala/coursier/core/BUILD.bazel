@@ -1,0 +1,30 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Activation.scala",
+        "Definitions.scala",
+        "Dependency.scala",
+        "DependencySet.scala",
+        "Exclusions.scala",
+        "Latest.scala",
+        "MinimizedExclusions.scala",
+        "Orders.scala",
+        "Parse.scala",
+        "Reconciliation.scala",
+        "Repository.scala",
+        "Resolution.scala",
+        "ResolutionProcess.scala",
+        "Version.scala",
+        "VersionConstraint.scala",
+        "VersionInterval.scala",
+        "Versions.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/core/js/src/main/scala/coursier/core/compatibility:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+        "@maven//:io_github_alexarchambault_data_class_2_13",
+    ],
+)

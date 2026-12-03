@@ -1,0 +1,20 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "DependencyParserTests.scala",
+        "JavaOrScalaModuleTests.scala",
+        "JsonRuleParserTests.scala",
+        "RepositoryParserTests.scala",
+        "RuleParserTests.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/core/shared/src/main/scala/coursier/ivy:scala",
+        "//modules/core/shared/src/main/scala/coursier/maven:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/util:scala",
+    ],
+)

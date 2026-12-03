@@ -1,0 +1,16 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "CannotReadAppDescriptionInLauncher.scala",
+        "DownloadError.scala",
+        "InstallDirException.scala",
+        "LauncherNotFound.scala",
+        "NoMainClassFound.scala",
+        "NoPrebuiltBinaryAvailable.scala",
+        "NoScalaVersionFound.scala",
+        "NotAnApplication.scala",
+    ],
+    visibility = ["//visibility:public"],
+)

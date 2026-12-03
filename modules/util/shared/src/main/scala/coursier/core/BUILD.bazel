@@ -1,0 +1,8 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["Authentication.scala"],
+    visibility = ["//visibility:public"],
+    deps = ["@maven//:io_github_alexarchambault_data_class_2_13"],
+)

@@ -1,0 +1,15 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Defaults.scala",
+        "PlatformMirrorConfFile.scala",
+        "PlatformRepositoryParser.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/params:scala",
+    ],
+)

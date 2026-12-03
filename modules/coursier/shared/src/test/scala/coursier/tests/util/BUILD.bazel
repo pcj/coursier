@@ -1,0 +1,14 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "ModuleMatcherTests.scala",
+        "ModuleMatchersTests.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/util:scala",
+    ],
+)

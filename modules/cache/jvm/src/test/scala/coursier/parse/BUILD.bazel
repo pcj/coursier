@@ -1,0 +1,11 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["CachePolicyParserTests.scala"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/jvm/src/main/scala/coursier/cache:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+    ],
+)

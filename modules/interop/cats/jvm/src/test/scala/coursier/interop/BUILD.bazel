@@ -1,0 +1,14 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["CatsTests.scala"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/coursier/shared/src/main/scala/coursier/util:scala",
+        "//modules/interop/cats/shared/src/main/scala/coursier/interop:scala",
+        "//modules/tests/js/src/test/scala/coursier/tests:scala",
+        "//modules/tests/shared/src/test/scala/coursier/tests:scala",
+        "//modules/tests/shared/src/test/scala/coursier/tests/util:scala",
+    ],
+)

@@ -1,0 +1,35 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Launch.scala",
+        "LaunchException.scala",
+        "LaunchOptions.scala",
+        "LaunchParams.scala",
+        "SharedClassLoader.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//modules/cli/src/main/scala/coursier/cli:scala"],
+    deps = [
+        "//modules/cache/js/src/main/scala/coursier/cache:scala",
+        "//modules/cache/js/src/main/scala/coursier/util:scala",
+        "//modules/cache/shared/src/main/scala/coursier/cache:scala",
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/cli/src/main/scala/coursier/cli:scala",
+        "//modules/cli/src/main/scala/coursier/cli/fetch:scala",
+        "//modules/cli/src/main/scala/coursier/cli/install:scala",
+        "//modules/cli/src/main/scala/coursier/cli/jvm:scala",
+        "//modules/cli/src/main/scala/coursier/cli/options:scala",
+        "//modules/cli/src/main/scala/coursier/cli/params:scala",
+        "//modules/cli/src/main/scala/coursier/cli/resolve:scala",
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/error:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/parse:scala",
+        "//modules/env/src/main/scala/coursier/env:scala",
+        "//modules/install/src/main/scala/coursier/install:scala",
+        "//modules/launcher/src/main/scala/coursier/launcher:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+    ],
+)

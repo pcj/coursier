@@ -1,0 +1,21 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Complete.scala",
+        "CompleteOptions.scala",
+        "CompleteParams.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//modules/cli/src/main/scala/coursier/cli:scala"],
+    deps = [
+        "//modules/cache/js/src/main/scala/coursier/util:scala",
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/cli/src/main/scala/coursier/cli:scala",
+        "//modules/cli/src/main/scala/coursier/cli/options:scala",
+        "//modules/cli/src/main/scala/coursier/cli/params:scala",
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+    ],
+)

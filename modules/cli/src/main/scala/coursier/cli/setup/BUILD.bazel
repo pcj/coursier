@@ -1,0 +1,36 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Confirm.scala",
+        "DefaultAppList.scala",
+        "MaybeInstallApps.scala",
+        "MaybeInstallJvm.scala",
+        "MaybeSetupPath.scala",
+        "Setup.scala",
+        "SetupOptions.scala",
+        "SetupParams.scala",
+        "SetupStep.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//modules/cli/src/main/scala/coursier/cli:scala"],
+    deps = [
+        "//modules/cache/js/src/main/scala/coursier/cache:scala",
+        "//modules/cache/js/src/main/scala/coursier/util:scala",
+        "//modules/cache/shared/src/main/scala/coursier/cache:scala",
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/cli/src/main/scala/coursier/cli:scala",
+        "//modules/cli/src/main/scala/coursier/cli/install:scala",
+        "//modules/cli/src/main/scala/coursier/cli/jvm:scala",
+        "//modules/cli/src/main/scala/coursier/cli/options:scala",
+        "//modules/cli/src/main/scala/coursier/cli/params:scala",
+        "//modules/env/src/main/scala/coursier/env:scala",
+        "//modules/install/src/main/scala/coursier/install:scala",
+        "//modules/install/src/main/scala/coursier/install/error:scala",
+        "//modules/jvm/src/main/scala/coursier/jvm:scala",
+        "//modules/launcher/src/main/scala/coursier/launcher/internal:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+        "@maven//:io_github_alexarchambault_data_class_2_13",
+    ],
+)

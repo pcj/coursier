@@ -1,0 +1,37 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "ActivationTests.scala",
+        "CentralTests.scala",
+        "ExclusionsTests.scala",
+        "IvyPatternParserTests.scala",
+        "IvyXmlParsingTests.scala",
+        "PomParsingTests.scala",
+        "ResolutionTests.scala",
+        "SbtCentralTests.scala",
+        "SbtPluginResolveTests.scala",
+        "TestRepository.scala",
+        "TestRunner.scala",
+        "TestUtil.scala",
+        "VersionConstraintTests.scala",
+        "VersionIntervalTests.scala",
+        "VersionTests.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/core/js/src/main/scala/coursier/core/compatibility:scala",
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/core/shared/src/main/scala/coursier/graph:scala",
+        "//modules/core/shared/src/main/scala/coursier/ivy:scala",
+        "//modules/core/shared/src/main/scala/coursier/maven:scala",
+        "//modules/core/shared/src/main/scala/coursier/util:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/util:scala",
+        "//modules/sbt-maven-repository/shared/src/main/scala/coursier/maven:scala",
+        "//modules/tests/js/src/test/scala/coursier/tests:scala",
+        "//modules/tests/shared/src/test/scala/coursier/tests/util:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+    ],
+)

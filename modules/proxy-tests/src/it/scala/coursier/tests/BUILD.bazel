@@ -1,0 +1,24 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "AuthenticatedProxyTests.scala",
+        "CentralNexus2ProxyTests.scala",
+        "CentralNexus3ProxyTests.scala",
+        "CustomFramework.scala",
+        "DockerServer.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/js/src/main/scala/coursier/util:scala",
+        "//modules/cache/jvm/src/main/scala/coursier/cache/internal:scala",
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/core/shared/src/main/scala/coursier/maven:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/util:scala",
+        "//modules/tests/js/src/test/scala/coursier/tests:scala",
+        "//modules/tests/shared/src/test/scala/coursier/tests:scala",
+    ],
+)

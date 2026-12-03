@@ -1,0 +1,26 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "InstallDirTests.scala",
+        "InstallTests.scala",
+        "RawAppDescriptorTests.scala",
+        "VersionRangeTests.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/js/src/main/scala/coursier/cache:scala",
+        "//modules/cache/js/src/main/scala/coursier/util:scala",
+        "//modules/cache/jvm/src/main/scala/coursier/cache:scala",
+        "//modules/cache/jvm/src/main/scala/coursier/cache/internal:scala",
+        "//modules/cache/shared/src/main/scala/coursier/cache:scala",
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/install/src/main/scala/coursier/install/error:scala",
+        "//modules/install/src/main/scala/coursier/install/internal:scala",
+        "//modules/launcher/src/main/scala/coursier/launcher:scala",
+        "//modules/launcher/src/main/scala/coursier/launcher/internal:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+    ],
+)

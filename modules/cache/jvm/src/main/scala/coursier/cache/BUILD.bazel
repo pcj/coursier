@@ -1,0 +1,36 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "ArchiveCache.scala",
+        "ArchiveType.scala",
+        "ArtifactError.scala",
+        "AuthenticatedURLConnection.scala",
+        "CacheChecksum.scala",
+        "CacheDefaults.scala",
+        "CacheLocks.scala",
+        "CachePolicy.scala",
+        "CacheUrl.scala",
+        "ConnectionBuilder.scala",
+        "FileCache.scala",
+        "MockCache.scala",
+        "PlatformCache.scala",
+        "PlatformCacheCompanion.scala",
+        "UnArchiver.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/jvm/src/main/scala/coursier/cache/internal:scala",
+        "//modules/cache/jvm/src/main/scala/coursier/parse:scala",
+        "//modules/cache/shared/src/main/scala/coursier/cache:scala",
+        "//modules/cache/shared/src/main/scala/coursier/cache/internal:scala",
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/util/jvm/src/main/scala/coursier/credentials:scala",
+        "//modules/util/jvm/src/main/scala/coursier/parse:scala",
+        "//modules/util/shared/src/main/scala/coursier/core:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+        "@maven//:io_github_alexarchambault_data_class_2_13",
+    ],
+)

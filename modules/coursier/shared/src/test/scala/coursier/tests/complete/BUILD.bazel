@@ -1,0 +1,15 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["CompleteTests.scala"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/js/src/main/scala/coursier/util:scala",
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/core/shared/src/main/scala/coursier/ivy:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/coursier/shared/src/test/scala/coursier/tests:scala",
+    ],
+)

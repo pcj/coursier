@@ -1,0 +1,26 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "DependencyParser.scala",
+        "JavaOrScalaDependency.scala",
+        "JavaOrScalaModule.scala",
+        "JsonRuleParser.scala",
+        "ModuleParser.scala",
+        "RawJson.scala",
+        "ReconciliationParser.scala",
+        "RepositoryParser.scala",
+        "RuleParser.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//modules/coursier/js/src/main/scala/coursier/internal:scala"],
+    deps = [
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/coursier/js/src/main/scala/coursier/internal:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/util:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+        "@maven//:io_github_alexarchambault_data_class_2_13",
+    ],
+)

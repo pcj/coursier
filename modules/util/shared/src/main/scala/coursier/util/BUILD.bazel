@@ -1,0 +1,20 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Artifact.scala",
+        "EitherT.scala",
+        "Gather.scala",
+        "Monad.scala",
+        "Traverse.scala",
+        "ValidationNel.scala",
+        "WebPage.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/util/js/src/main/scala/coursier/util:scala",
+        "//modules/util/shared/src/main/scala/coursier/core:scala",
+        "@maven//:io_github_alexarchambault_data_class_2_13",
+    ],
+)

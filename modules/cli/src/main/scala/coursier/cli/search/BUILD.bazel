@@ -1,0 +1,24 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Search.scala",
+        "SearchOptions.scala",
+        "SearchParams.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//modules/cli/src/main/scala/coursier/cli:scala"],
+    deps = [
+        "//modules/cache/js/src/main/scala/coursier/util:scala",
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/cli/src/main/scala/coursier/cli:scala",
+        "//modules/cli/src/main/scala/coursier/cli/install:scala",
+        "//modules/cli/src/main/scala/coursier/cli/options:scala",
+        "//modules/cli/src/main/scala/coursier/cli/params:scala",
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/parse:scala",
+        "//modules/install/src/main/scala/coursier/install:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+    ],
+)

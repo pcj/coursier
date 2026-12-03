@@ -1,0 +1,25 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "BootstrapTests.scala",
+        "FetchTests.scala",
+        "GetTests.scala",
+        "InstallTests.scala",
+        "LaunchTests.scala",
+        "LauncherOptions.scala",
+        "LauncherTestUtil.scala",
+        "ResolveTests.scala",
+        "Run.scala",
+        "RunOptions.scala",
+        "SetupTests.scala.scala",
+        "TestUtil.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/jvm/src/main/scala/coursier/cache/internal:scala",
+        "//modules/cli-tests/src/main/scala/coursier/clitests/util:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/util:scala",
+    ],
+)

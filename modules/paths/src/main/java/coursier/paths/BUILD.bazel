@@ -1,0 +1,14 @@
+java_library(
+    name = "paths",
+    srcs = [
+        "CachePath.java",
+        "CoursierPaths.java",
+        "Jep.java",
+        "Mirror.java",
+        "Util.java",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@maven//:dev_dirs_directories",
+    ],
+)

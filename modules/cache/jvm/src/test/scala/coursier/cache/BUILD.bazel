@@ -1,0 +1,18 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "FileCacheRedirectionTests.scala",
+        "FileCacheTests.scala",
+        "TestUtil.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/shared/src/main/scala/coursier/util:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/util/jvm/src/main/scala/coursier/credentials:scala",
+        "//modules/util/shared/src/main/scala/coursier/core:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+    ],
+)

@@ -1,0 +1,21 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "CommandGroup.scala",
+        "Coursier.scala",
+        "CoursierCommand.scala",
+        "LauncherOptions.scala",
+        "Util.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/jvm/src/main/scala/coursier/cache:scala",
+        "//modules/cli/src/main/scala/coursier/cli/internal:scala",
+        "//modules/cli/src/main/scala/coursier/cli/options:scala",
+        "//modules/cli/src/main/scala/coursier/cli/setup:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/install/src/main/scala/coursier/install:scala",
+    ],
+)

@@ -1,0 +1,19 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Conflict.scala",
+        "DependencyTree.scala",
+        "ModuleTree.scala",
+        "ReverseModuleTree.scala",
+        "package.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/core/shared/src/main/scala/coursier/util:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "@maven//:io_github_alexarchambault_data_class_2_13",
+    ],
+)

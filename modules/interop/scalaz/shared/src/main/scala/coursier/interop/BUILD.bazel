@@ -1,0 +1,11 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["scalaz.scala"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/interop/scalaz/js/src/main/scala/coursier/interop:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+    ],
+)

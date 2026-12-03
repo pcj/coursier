@@ -1,0 +1,22 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "FallbackRefreshDisplay.scala",
+        "FileTypeRefreshDisplay.scala",
+        "ProgressBarRefreshDisplay.scala",
+        "RefreshDisplay.scala",
+        "RefreshInfo.scala",
+        "RefreshLogger.scala",
+        "SingleLineRefreshDisplay.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//modules/cache/shared/src/main/scala/coursier/cache:scala"],
+    deps = [
+        "//modules/cache/jvm/src/main/scala/coursier/cache/internal:scala",
+        "//modules/cache/shared/src/main/scala/coursier/cache:scala",
+        "//modules/util/shared/src/main/scala/coursier/util:scala",
+        "@maven//:io_github_alexarchambault_data_class_2_13",
+    ],
+)

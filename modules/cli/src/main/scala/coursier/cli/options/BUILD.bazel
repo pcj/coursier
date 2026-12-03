@@ -1,0 +1,32 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "ArtifactOptions.scala",
+        "CacheOptions.scala",
+        "DependencyOptions.scala",
+        "EnvOptions.scala",
+        "OptionGroup.scala",
+        "OutputOptions.scala",
+        "RepositoryOptions.scala",
+        "ResolutionOptions.scala",
+        "SharedLaunchOptions.scala",
+        "SharedLoaderOptions.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//modules/cache/jvm/src/main/scala/coursier/cache:scala",
+        "//modules/cache/jvm/src/main/scala/coursier/parse:scala",
+        "//modules/cli/src/main/scala/coursier/cli/install:scala",
+        "//modules/cli/src/main/scala/coursier/cli/params:scala",
+        "//modules/cli/src/main/scala/coursier/cli/resolve:scala",
+        "//modules/core/shared/src/main/scala/coursier/core:scala",
+        "//modules/coursier/shared/src/main/scala/coursier:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/params:scala",
+        "//modules/coursier/shared/src/main/scala/coursier/parse:scala",
+        "//modules/install/src/main/scala/coursier/install:scala",
+        "//modules/util/jvm/src/main/scala/coursier/credentials:scala",
+        "//modules/util/jvm/src/main/scala/coursier/parse:scala",
+    ],
+)
